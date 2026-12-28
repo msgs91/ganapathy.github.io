@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<p class="lede">{{ site.description }}: notes on software engineering, AI engineering, and what I learn building products.</p>
+
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<section>
+  <h2 id="{{ year.name }}">{{ year.name }}</h2>
+  {% include post-list.html posts=year.items %}
+</section>
+{% else %}
+<p>No posts yet.</p>
+{% endfor %}

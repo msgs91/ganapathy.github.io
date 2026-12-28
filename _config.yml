@@ -1,3 +1,42 @@
-theme: jekyll-theme-minimal
 title: Ganapathy's homepage
 description: My personal blog
+author: MS Ganapathy Subramaniam
+lang: en
+
+# Set by the GitHub Pages workflow at build time, so links work whether the
+# site is served from a project path (/ganapathy.github.io) or a domain root.
+baseurl: ""
+url: ""
+
+permalink: /:year/:title/
+timezone: Europe/London
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    css_class: highlight
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .github
